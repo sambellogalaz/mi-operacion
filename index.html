@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<title>Mi operación · CorredoresPro</title>
+<link rel="icon" href="logo.png">
+<style>
+:root{--bg:#f4f7fa;--card:#fff;--ink:#14181f;--muted:#5b6675;--line:#e2e8ef;--brand:#009fe3;--brand-d:#0078ad;--ok:#0f8a4f;--warn:#b45309;--pau:#7c3aed;--soft:#e9f6fd}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;-webkit-font-smoothing:antialiased;min-height:100vh}
+.wrap{max-width:720px;margin:0 auto;padding:24px 16px 48px}
+header.top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:20px}
+header.top img{height:52px;width:auto}
+.out{border:1px solid var(--line);background:var(--card);border-radius:999px;padding:8px 16px;font:inherit;font-size:14px;color:var(--muted);cursor:pointer;min-height:40px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:24px;box-shadow:0 1px 2px rgba(20,24,31,.04),0 8px 24px -12px rgba(20,24,31,.12)}
+h1{font-family:Georgia,"Times New Roman",serif;font-weight:700;font-size:28px;line-height:1.2;margin:0 0 6px;letter-spacing:-.01em}
+.sub{color:var(--muted);margin:0 0 20px}
+label{display:block;font-weight:600;font-size:14px;margin:14px 0 6px}
+input{width:100%;font:inherit;font-size:17px;padding:12px 14px;border:1px solid #cdd6e0;border-radius:10px;background:#fff;color:var(--ink);min-height:48px}
+input:focus{outline:3px solid color-mix(in srgb,var(--brand) 30%,transparent);border-color:var(--brand)}
+.go{margin-top:20px;width:100%;min-height:50px;border:0;border-radius:10px;background:var(--brand);color:#fff;font:inherit;font-weight:700;font-size:17px;cursor:pointer}
+.go:hover{background:var(--brand-d)}.go:disabled{opacity:.6;cursor:wait}
+.err{color:#b42318;font-size:14px;margin:12px 0 0;min-height:1.5em}
+.hint{color:var(--muted);font-size:13px;margin-top:16px}
+.lock{display:flex;gap:8px;align-items:flex-start;color:var(--muted);font-size:13px;margin-top:18px;padding-top:16px;border-top:1px solid var(--line)}
+.kicker{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--brand-d);font-weight:700;margin:0 0 6px}
+.meta{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 0}
+.pill{font-size:13px;font-weight:600;background:var(--soft);color:var(--brand-d);border-radius:999px;padding:4px 12px}
+.pill.pz{background:color-mix(in srgb,var(--pau) 12%,#fff);color:var(--pau)}
+.pill.fin{background:color-mix(in srgb,var(--ok) 12%,#fff);color:var(--ok)}
+.now{margin:22px 0 0;padding:18px;border-radius:12px;background:var(--soft);border:1px solid color-mix(in srgb,var(--brand) 25%,#fff)}
+.now b{display:block;font-size:13px;letter-spacing:.06em;text-transform:uppercase;color:var(--brand-d)}
+.now h2{margin:4px 0 6px;font-size:22px}
+.now p{margin:0;color:#2b3440}
+.bar{height:8px;background:#dfe7ef;border-radius:999px;overflow:hidden;margin:14px 0 4px}.bar i{display:block;height:100%;background:var(--brand);border-radius:999px}
+.bart{font-size:13px;color:var(--muted)}
+h3{font-size:17px;margin:28px 0 12px}
+ol.steps{list-style:none;margin:0;padding:0;position:relative}
+ol.steps li{position:relative;display:grid;grid-template-columns:36px 1fr;gap:14px;padding:0 0 20px}
+ol.steps li:before{content:"";position:absolute;left:17px;top:36px;bottom:0;width:2px;background:var(--line)}
+ol.steps li:last-child:before{display:none}
+ol.steps li.ok:before{background:var(--brand)}
+.dot{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;font-weight:700;font-size:14px;border:2px solid var(--line);background:#fff;color:var(--muted);position:relative;z-index:1}
+li.ok .dot{background:var(--brand);border-color:var(--brand);color:#fff}
+li.on .dot{border-color:var(--brand);color:var(--brand-d);box-shadow:0 0 0 5px color-mix(in srgb,var(--brand) 18%,transparent)}
+.st b{display:block;font-size:16px;margin-top:6px}
+li.todo .st b{color:var(--muted);font-weight:600}
+.st small{display:block;color:var(--muted);font-size:14px}
+li.on .st small{color:#2b3440}
+.tag{display:inline-block;font-size:12px;font-weight:700;border-radius:6px;padding:1px 8px;margin-left:6px;vertical-align:2px}
+.tag.on{background:var(--brand);color:#fff}.tag.ok{color:var(--ok);background:color-mix(in srgb,var(--ok) 12%,#fff)}
+ul.docs{list-style:none;margin:0;padding:0;border:1px solid var(--line);border-radius:12px;overflow:hidden}
+ul.docs li{display:flex;justify-content:space-between;gap:12px;padding:12px 14px;border-top:1px solid var(--line);font-size:15px}
+ul.docs li:first-child{border-top:0}
+ul.docs em{font-style:normal;font-weight:600;font-size:13px;white-space:nowrap}
+.y{color:var(--ok)}.n{color:var(--warn)}
+.note{margin:12px 0 0;font-size:14px;color:var(--muted)}
+.msg{margin:22px 0 0;padding:16px;border-left:4px solid var(--brand);background:#fafcfe;border-radius:0 10px 10px 0}
+.msg b{display:block;font-size:13px;color:var(--brand-d);text-transform:uppercase;letter-spacing:.06em}
+.wa{display:flex;align-items:center;justify-content:center;gap:8px;margin-top:24px;min-height:50px;border-radius:10px;background:#1f9d55;color:#fff;text-decoration:none;font-weight:700}
+.foot{text-align:center;color:var(--muted);font-size:12px;margin-top:22px}
+[hidden]{display:none!important}
+@media(max-width:480px){.card{padding:20px 16px}h1{font-size:24px}header.top img{height:44px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+ <header class="top"><img src="logo.png" alt="CorredoresPro Propiedades"><button class="out" id="out" type="button" hidden>Salir</button></header>
+
+ <section class="card" id="login">
+  <p class="kicker">Portal de clientes</p>
+  <h1>Sigue tu operación</h1>
+  <p class="sub">Ingresa con tu RUT y la clave que te enviamos para ver en qué etapa va tu proceso.</p>
+  <form id="f" autocomplete="on" novalidate>
+   <label for="rut">RUT</label>
+   <input id="rut" name="username" inputmode="text" autocomplete="username" placeholder="12.345.678-9" required>
+   <label for="clave">Clave</label>
+   <input id="clave" name="password" type="password" autocomplete="current-password" placeholder="XXXX-XXXX" required>
+   <button class="go" id="go" type="submit">Ver mi operación</button>
+   <p class="err" id="err" role="alert"></p>
+  </form>
+  <div class="lock"><span aria-hidden="true">🔒</span><span>Tu información está cifrada y solo se abre con tu RUT y tu clave. ¿No tienes clave o la olvidaste? Escríbenos y te la enviamos.</span></div>
+ </section>
+
+ <section class="card" id="vista" hidden aria-live="polite"></section>
+ <p class="foot">CorredoresPro Propiedades · Información referencial, actualizada por tu corredor.</p>
+</div>
+<script>
+(()=>{
+const $=id=>document.getElementById(id);
+const esc=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const rutL=v=>String(v||"").replace(/[^0-9kK]/g,"").toUpperCase().replace(/^0+/,"");
+const fmtRut=v=>{const c=rutL(v);return c.length<2?String(v||""):c.slice(0,-1).replace(/\B(?=(\d{3})+(?!\d))/g,".")+"-"+c.slice(-1)};
+const rutOk=v=>{const c=rutL(v);if(c.length<2)return false;let s=0,m=2;for(let i=c.length-2;i>=0;i--){s+=+c[i]*m;m=m===7?2:m+1}const r=11-s%11;return (r===11?"0":r===10?"K":String(r))===c.slice(-1)};
+const claveL=v=>String(v||"").replace(/[^0-9a-zA-Z]/g,"").toUpperCase();
+const b64=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
+const hex=buf=>[...new Uint8Array(buf)].map(b=>b.toString(16).padStart(2,"0")).join("");
+const fdate=s=>{if(!s)return"";const d=new Date(s.length<=10?s+"T12:00:00":s);return isNaN(d)?"":d.toLocaleDateString("es-CL",{day:"numeric",month:"long",year:"numeric"})};
+let DB=null;
+const datos=()=>DB||(DB=fetch("datos.json",{cache:"no-store"}).then(r=>{if(!r.ok)throw new Error("net");return r.json()}).catch(e=>{DB=null;throw e}));
+
+$("rut").addEventListener("blur",e=>{if(rutL(e.target.value))e.target.value=fmtRut(e.target.value)});
+
+async function abrir(rut,clave){
+ const D=await datos(),enc=new TextEncoder();
+ const id=hex(await crypto.subtle.digest("SHA-256",enc.encode(D.pepper+":"+rut)));
+ const E=D.clientes[id];if(!E)return null;
+ const base=await crypto.subtle.importKey("raw",enc.encode(rut+":"+clave),"PBKDF2",false,["deriveKey"]);
+ const key=await crypto.subtle.deriveKey({name:"PBKDF2",hash:"SHA-256",salt:b64(E.s),iterations:D.iter},base,{name:"AES-GCM",length:256},false,["decrypt"]);
+ try{const pt=await crypto.subtle.decrypt({name:"AES-GCM",iv:b64(E.i)},key,b64(E.c));return {ops:JSON.parse(new TextDecoder().decode(pt)),act:D.actualizado}}catch(e){return null}
+}
+
+function pintaOp(o){
+ const n=o.pasos.length,p=o.paso,pct=o.estado==="terminada"?100:Math.round(Math.max(0,p-1)/Math.max(1,n-1)*100);
+ const est=o.estado==="pausada"?`<span class="pill pz">En pausa</span>`:o.estado==="terminada"?`<span class="pill fin">Terminada</span>`:`<span class="pill">En curso</span>`;
+ const cur=o.pasos[p-1]||o.pasos[0];
+ return `<p class="kicker">${esc(o.tipo)}</p>
+ <h1>${esc(o.prop||"Tu operación")}</h1>
+ <div class="meta">${est}${o.rol?`<span class="pill">${esc(o.rol)}</span>`:""}</div>
+ ${o.estado==="terminada"?`<div class="now"><b>Proceso terminado</b><h2>¡Felicitaciones!</h2><p>Tu operación terminó con éxito. Gracias por confiar en CorredoresPro.</p></div>`:
+ `<div class="now"><b>Etapa actual · paso ${p} de ${n}</b><h2>${esc(cur.t)}</h2><p>${esc(cur.d)}</p>${o.estado==="pausada"?`<p style="margin-top:8px;color:var(--pau)">Tu operación está en pausa por ahora. Te avisaremos cuando la retomemos.</p>`:""}</div>`}
+ <div class="bar" role="img" aria-label="Avance ${pct}%"><i style="width:${pct}%"></i></div><div class="bart">Avance del proceso: ${pct}%</div>
+ ${o.msg?`<div class="msg"><b>Mensaje de tu corredor</b>${esc(o.msg)}</div>`:""}
+ <h3>Etapas de tu proceso</h3>
+ <ol class="steps">${o.pasos.map((s,i)=>{const k=o.estado==="terminada"||i+1<p?"ok":i+1===p?"on":"todo";return `<li class="${k}"><span class="dot">${k==="ok"?"✓":i+1}</span><div class="st"><b>${esc(s.t)}${k==="on"?`<span class="tag on">Ahora</span>`:k==="ok"?`<span class="tag ok">Listo</span>`:""}</b><small>${esc(s.d)}</small></div></li>`}).join("")}</ol>
+ ${o.docs&&o.docs.length?`<h3>Documentos</h3><ul class="docs">${o.docs.map(d=>`<li><span>${esc(d.t)}</span><em class="${d.ok?"y":"n"}">${d.ok?"✓ "+esc(d.ok):"Pendiente"}</em></li>`).join("")}</ul>${o.docs.some(d=>!d.ok)?`<p class="note">Si tienes un documento pendiente, envíalo a tu corredor para avanzar más rápido.</p>`:""}`:""}`;
+}
+
+function pinta(R){
+ const L=R.ops,first=(L[0]&&L[0].nombre)||"";
+ $("vista").innerHTML=`<p class="sub" style="margin:0 0 18px">Hola${first?", <b>"+esc(first)+"</b>":""}. Esta es la información de ${L.length>1?"tus operaciones":"tu operación"} con CorredoresPro.</p>`+
+  L.map((o,i)=>`${i?'<hr style="border:0;border-top:1px solid var(--line);margin:32px 0">':""}${pintaOp(o)}`).join("")+
+  (/^\d{8,15}$/.test(R.ops[0].wa||"")?`<a class="wa" href="https://wa.me/${R.ops[0].wa}?text=${encodeURIComponent("Hola, soy "+first+". Tengo una consulta sobre mi operación.")}" target="_blank" rel="noopener">💬 Hablar con mi corredor</a>`:"")+`<p class="foot">Actualizado el ${esc(fdate(R.act))}.</p>`;
+ $("login").hidden=true;$("vista").hidden=false;$("out").hidden=false;window.scrollTo(0,0);
+}
+
+$("f").addEventListener("submit",async e=>{
+ e.preventDefault();const rut=rutL($("rut").value),clave=claveL($("clave").value);$("err").textContent="";
+ if(!rutOk(rut)){$("err").textContent="Revisa tu RUT: el dígito verificador no coincide.";$("rut").focus();return}
+ if(clave.length<6){$("err").textContent="Escribe la clave que te enviamos.";$("clave").focus();return}
+ $("go").disabled=true;$("go").textContent="Abriendo…";
+ try{const R=await abrir(rut,clave);if(!R){$("err").textContent="RUT o clave incorrectos. Revisa los datos o escríbenos para que te ayudemos.";return}pinta(R)}
+ catch(err){$("err").textContent="No pudimos conectar. Revisa tu internet e intenta de nuevo."}
+ finally{$("go").disabled=false;$("go").textContent="Ver mi operación"}
+});
+$("out").addEventListener("click",()=>{$("vista").innerHTML="";$("vista").hidden=true;$("login").hidden=false;$("out").hidden=true;$("clave").value=""});
+})();
+</script>
+</body>
+</html>
