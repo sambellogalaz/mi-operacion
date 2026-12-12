@@ -107,10 +107,11 @@ $("rut").addEventListener("blur",e=>{if(rutL(e.target.value))e.target.value=fmtR
 async function abrir(rut,clave){
  const D=await datos(),enc=new TextEncoder();
  const id=hex(await crypto.subtle.digest("SHA-256",enc.encode(D.pepper+":"+rut)));
- const E=D.clientes[id];if(!E)return null;
+ const L=[].concat(D.clientes[id]||[]);if(!L.length)return null;
  const base=await crypto.subtle.importKey("raw",enc.encode(rut+":"+clave),"PBKDF2",false,["deriveKey"]);
- const key=await crypto.subtle.deriveKey({name:"PBKDF2",hash:"SHA-256",salt:b64(E.s),iterations:D.iter},base,{name:"AES-GCM",length:256},false,["decrypt"]);
- try{const pt=await crypto.subtle.decrypt({name:"AES-GCM",iv:b64(E.i)},key,b64(E.c));return {ops:JSON.parse(new TextDecoder().decode(pt)),act:D.actualizado}}catch(e){return null}
+ for(const E of L){const key=await crypto.subtle.deriveKey({name:"PBKDF2",hash:"SHA-256",salt:b64(E.s),iterations:D.iter},base,{name:"AES-GCM",length:256},false,["decrypt"]);
+  try{const pt=await crypto.subtle.decrypt({name:"AES-GCM",iv:b64(E.i)},key,b64(E.c));return {ops:JSON.parse(new TextDecoder().decode(pt)),act:D.actualizado}}catch(e){}}
+ return null
 }
 
 function pintaOp(o){
