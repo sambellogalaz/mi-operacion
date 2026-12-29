@@ -59,7 +59,13 @@ function login(msg=""){
  vista.innerHTML=`<div class="card" style="max-width:420px;margin:30px auto"><h1>Entrar</h1><p class="sub">Usa tu correo y clave de administrador.</p>
  <form id="f"><label for="em">Correo</label><input id="em" type="email" autocomplete="username" required>
  <label for="pw">Clave</label><input id="pw" type="password" autocomplete="current-password" required>
- <button class="btn pri" style="width:100%;margin-top:18px">Entrar</button><p class="err" id="e">${esc(msg)}</p></form></div>`;
+ <button class="btn pri" style="width:100%;margin-top:18px">Entrar</button><p class="err" id="e">${esc(msg)}</p></form>
+ <p class="hint">¿Primera vez? <button class="link" id="nueva" type="button">Crear mi cuenta</button></p></div>`;
+ $("#nueva").onclick=async()=>{const em=$("#em").value.trim(),pw=$("#pw").value;
+  if(!em||pw.length<8){$("#e").textContent="Escribe tu correo y una clave de al menos 8 caracteres, y vuelve a presionar Crear mi cuenta.";return}
+  $("#e").textContent="Creando…";
+  const {error}=await sb.auth.signUp({email:em,password:pw,options:{emailRedirectTo:location.href.split("#")[0]}});
+  $("#e").textContent=error?"No se pudo crear: "+error.message:"Listo. Te enviamos un correo: abre el enlace para confirmar y luego entra aquí con tu correo y clave."};
  $("#f").onsubmit=async e=>{e.preventDefault();$("#e").textContent="Entrando…";
   const {error}=await sb.auth.signInWithPassword({email:$("#em").value.trim(),password:$("#pw").value});
   if(error){$("#e").textContent="Correo o clave incorrectos.";return}cargar()};
