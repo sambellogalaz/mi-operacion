@@ -1,4 +1,4 @@
-// Receptor de propiedades · CorredoresPro y Entry
+// SubePro · receptor de propiedades de CorredoresPro
 // Las solicitudes van a una base de datos privada (Supabase). Este archivo no contiene secretos:
 // la llave pública solo permite ENVIAR una solicitud y subir fotos, nunca leerlas.
 const CFG = {
@@ -18,14 +18,7 @@ const MARCAS = {
       hoja: { t: "Hoja de Operación (orden de corretaje)", f: "docs/hoja-operacion-vendedor.pdf", v: "dic-2026", sha: "ba1a142a473e0656c6d6c8cd7e8dce6b7d5cb0352bba4536a3bfea7d24e15b32" },
       tyc: { t: "Términos y Condiciones", f: "docs/terminos-vendedor.pdf", v: "dic-2026", sha: "7ee65be21f2657793fedb26c929f9cdb9e526a9f4e5ad9483ef4d070ac8714c4" },
     },
-  },
-  entry: {
-    nombre: "Entry", clase: "entry", logo: "logo-entry.svg",
-    sub: "de Entry.cl · Propiedades",
-    wa: "", correo: "",
-    responsable: "Entry.cl",
-    docs: { datos: { t: "Autorización de tratamiento de datos", f: "", v: "dic-2026-entry", sha: "" } },
-  },
+  }
 };
 
 const SERVICIOS = [

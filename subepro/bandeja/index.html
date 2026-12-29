@@ -37,7 +37,7 @@ body{--brand:#14181f;--brand-d:#14181f;--soft:#eef1f5}
 </head>
 <body>
 <div class="wrap">
- <header class="top"><div class="t"><b>SubePro · Bandeja</b><small>CorredoresPro y Entry · solo uso interno</small></div><span style="flex:1"></span><button class="btn sec" id="salir" type="button" hidden style="min-height:40px;font-size:14px">Salir</button></header>
+ <header class="top"><div class="t"><b>SubePro · Bandeja</b><small>CorredoresPro · solo uso interno</small></div><span style="flex:1"></span><button class="btn sec" id="salir" type="button" hidden style="min-height:40px;font-size:14px">Salir</button></header>
  <main id="vista"></main>
 </div>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.4/dist/umd/supabase.min.js"></script>
@@ -88,14 +88,14 @@ function lista(){
  const F=L.filter(s=>(!filtro.marca||s.marca===filtro.marca)&&(!filtro.estado||s.estado===filtro.estado));
  const nuevas=L.filter(s=>s.estado==="nueva").length;
  vista.innerHTML=`<div class="bar"><b>${nuevas} nueva${nuevas===1?"":"s"}</b><span class="sp"></span>
-  <select id="fm" aria-label="Marca"><option value="">Todas las marcas</option>${Object.entries(MARCA).map(([k,v])=>`<option value="${k}" ${filtro.marca===k?"selected":""}>${v}</option>`).join("")}</select>
+  
   <select id="fe" aria-label="Estado"><option value="">Todos los estados</option>${Object.entries(EST).map(([k,v])=>`<option value="${k}" ${filtro.estado===k?"selected":""}>${v}</option>`).join("")}</select>
   <button class="btn sec" id="rec" style="min-height:40px;font-size:14px">↻</button></div>
   <div class="lista">${F.length?F.map(s=>{const p=s.propiedad||{},f=s.fotos&&s.fotos[0];
    return `<button class="it ${s.marca==="entry"?"entry":""}" data-id="${s.id}">${f&&urls[f]?`<img src="${esc(urls[f])}" alt="">`:`<span class="sin">🏠</span>`}
    <span><b>${esc(p.tipo||"Propiedad")} · ${esc(p.comuna||"")}</b><small>${esc(p.direccion||"")}</small><small>${esc(s.nombre)} · ${s.servicios.map(x=>SERV[x]).join(", ")} · ${fecha(s.creado)}</small></span>
    <span class="est ${s.estado}">${EST[s.estado]}</span></button>`}).join(""):`<p class="vacio">No hay solicitudes${filtro.marca||filtro.estado?" con este filtro":" todavía"}.</p>`}</div>`;
- $("#fm").onchange=e=>{filtro.marca=e.target.value;lista()};
+ 
  $("#fe").onchange=e=>{filtro.estado=e.target.value;lista()};
  $("#rec").onclick=cargar;
  vista.querySelectorAll("[data-id]").forEach(b=>b.onclick=()=>detalle(b.dataset.id));
