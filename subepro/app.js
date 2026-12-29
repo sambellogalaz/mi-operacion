@@ -69,7 +69,7 @@ function pintar() {
   btnAtr.hidden = S.paso === 0;
   btnSig.textContent = S.paso === PASOS.length - 1 ? "Enviar" : "Continuar";
   const p = [pServicio, pDatos, pPropiedad, pFotos, pFirma][S.paso];
-  vista.innerHTML = `<p class="kicker">Paso ${S.paso + 1} de ${PASOS.length} · ${PASOS[S.paso]}</p>` + p();
+  vista.innerHTML = `<p class="kicker">${S.paso + 1} de ${PASOS.length} · ${PASOS[S.paso]}</p>` + p();
   enlazar();
   window.scrollTo({ top: 0, behavior: "instant" in window ? "instant" : "auto" });
 }
@@ -78,7 +78,7 @@ function pServicio() {
   return `<h1>Cuéntanos qué necesitas</h1>
   <p class="sub">Carga tu propiedad en unos minutos. Puedes elegir más de una opción.</p>
   <div class="opts">${SERVICIOS.map(s => `<label class="opt"><input type="checkbox" name="servicios" value="${s.id}" ${S.servicios.includes(s.id) ? "checked" : ""}><span class="ic">${s.ic}</span><b>${s.t}</b><span>${s.d}</span></label>`).join("")}</div>
-  <p class="hint" style="margin-top:16px">🔒 Tus datos se guardan en forma privada. Solo ${esc(M.nombre)} puede verlos.</p>`;
+  <p class="hint" style="margin-top:20px">Tus datos se guardan en forma privada. Solo ${esc(M.nombre)} puede verlos.</p>`;
 }
 
 function pDatos() {
@@ -127,14 +127,14 @@ function pPropiedad() {
 function pFotos() {
   return `<h1>Fotos de la propiedad</h1>
   <p class="sub">Sube hasta ${MAX_FOTOS} fotos: fachada, living, cocina, dormitorios, baños y patio. Con luz de día se ven mejor.</p>
-  <label class="subir">📷 Agregar fotos<input id="fotosIn" type="file" accept="image/*" multiple></label>
+  <label class="subir">Agregar fotos<input id="fotosIn" type="file" accept="image/*" multiple></label>
   <p class="hint" id="fcount">${fotos.length} de ${MAX_FOTOS} fotos</p>
   <div class="fotos" id="fgrid">${fotos.map((f, i) => `<div><img src="${f.url}" alt="Foto ${i + 1}"><button type="button" data-q="${i}" aria-label="Quitar foto ${i + 1}">×</button></div>`).join("")}</div>
   <p class="hint">Si ahora no las tienes a mano, puedes continuar y enviarlas después por WhatsApp.</p>`;
 }
 
 function docLink(d) {
-  return d.f ? `<a class="doc" href="${d.f}" target="_blank" rel="noopener"><span><b>${esc(d.t)}</b><small>PDF · versión ${esc(d.v)}</small></span><span class="v">Leer ↗</span></a>` : "";
+  return d.f ? `<a class="doc" href="${d.f}" target="_blank" rel="noopener"><span><b>${esc(d.t)}</b><small>PDF · versión ${esc(d.v)}</small></span><span class="v">Leer</span></a>` : "";
 }
 
 function pFirma() {
@@ -145,21 +145,21 @@ function pFirma() {
   const textoEntry = !d.datos.f ? `<div class="legal" tabindex="0"><p><b>Autorización de tratamiento de datos personales.</b> Autorizo a ${esc(M.responsable)} a tratar los datos que entrego en este formulario (identificación, contacto, datos y fotos de la propiedad) con el fin de evaluar, publicar y gestionar el servicio que solicito, y para contactarme por teléfono, WhatsApp o correo sobre esa gestión, según la Ley N° 19.628, modificada por la Ley N° 21.719.</p><p>No se publicarán mi nombre, RUT ni datos de contacto sin mi autorización. Los datos no se venden ni ceden a terceros con otros fines. Se comparten solo con quienes intervienen en la operación (interesados, bancos, notarías, tasadores, portales con datos de la propiedad) y con proveedores tecnológicos que actúan por encargo.</p><p>Puedo ejercer mis derechos de acceso, rectificación, supresión, oposición, portabilidad y bloqueo, y revocar esta autorización en cualquier momento, escribiendo a ${esc(M.nombre)}.</p></div>` : "";
   return `<h1>Documentos y firma</h1>
   <p class="sub">Revisa los documentos y firma con el dedo o el mouse. Tu firma electrónica queda registrada con fecha y hora.</p>
-  <h2>1. Protección de tus datos <small style="color:var(--err)">(obligatorio)</small></h2>
+  <h2>Protección de tus datos</h2>
   ${docLink(d.datos)}${textoEntry}
   <label class="check"><input type="checkbox" id="acDatos" ${S.acDatos ? "checked" : ""}><span>Leí y acepto ${d.datos.f ? "el <b>" + esc(d.datos.t) + "</b>" : "la autorización de tratamiento de datos"}.</span></label>
   <label class="check"><input type="checkbox" id="acOfertas" ${S.acOfertas ? "checked" : ""}><span>Opcional: quiero recibir ofertas de propiedades, créditos u otros servicios.</span></label>
-  ${excl ? `<h2>2. ¿Con exclusividad?</h2>
+  ${excl ? `<h2>¿Con exclusividad?</h2>
   <div class="opts">
    <label class="opt"><input type="radio" name="excl" value="con" ${S.exclusividad === "con" ? "checked" : ""}><b>Con exclusividad</b><span>Solo ${esc(M.nombre)} ofrece tu propiedad. Más inversión en difusión.</span></label>
    <label class="opt"><input type="radio" name="excl" value="sin" ${S.exclusividad === "sin" ? "checked" : ""}><b>Sin exclusividad</b><span>Puedes ofrecerla también con otros corredores.</span></label>
   </div>
   <label class="check"><input type="radio" name="excl" value="conversar" ${S.exclusividad === "conversar" ? "checked" : ""}><span>Prefiero conversarlo antes de decidir.</span></label>` : ""}
-  ${v && d.hoja ? `<h2>${excl ? "3" : "2"}. Contrato de venta</h2>
+  ${v && d.hoja ? `<h2>Contrato de venta</h2>
   ${docLink(d.hoja)}${docLink(d.tyc)}
   <label class="check"><input type="radio" name="firmarAhora" value="si" ${S.firmarAhora === "si" ? "checked" : ""}><span><b>Firmar ahora en línea</b> la Hoja de Operación y los Términos y Condiciones. Precio, comisión y plazo se completan con tu corredor y te llegan por correo.</span></label>
   <label class="check"><input type="radio" name="firmarAhora" value="no" ${S.firmarAhora === "no" ? "checked" : ""}><span>Prefiero que me envíen los contratos por correo para revisarlos antes de firmar.</span></label>` : ""}
-  ${otros.length || (v && !d.hoja) ? `<div class="box">📄 Te enviaremos por correo el contrato de ${esc([...(v && !d.hoja ? ["venta"] : []), ...otros].join(", ").replace(/, ([^,]*)$/, " y $1"))} para que lo firmes en línea.</div>` : ""}
+  ${otros.length || (v && !d.hoja) ? `<div class="box">Te enviaremos por correo el contrato de ${esc([...(v && !d.hoja ? ["venta"] : []), ...otros].join(", ").replace(/, ([^,]*)$/, " y $1"))} para que lo firmes en línea.</div>` : ""}
   <h2>Tu firma</h2>
   <div class="firma"><canvas id="firma" aria-label="Recuadro para firmar"></canvas><div class="lin"></div><div class="ph" id="firmaPh">Firma aquí</div></div>
   <button type="button" class="link" id="borrarFirma">Borrar firma</button>
@@ -321,8 +321,8 @@ function listo(p) {
   const txt = `Hola ${M.nombre}, acabo de cargar mi propiedad (${p.propiedad.tipo}, ${p.propiedad.direccion}, ${p.propiedad.comuna}). Servicio: ${serv}. Folio ${folio}. Soy ${p.nombre}.`;
   $("#prog").innerHTML = PASOS.map(() => `<i class="on"></i>`).join("");
   $(".nav").hidden = true;
-  vista.innerHTML = `<div class="ok"><div class="big">✅</div><h1>¡Recibimos tu propiedad!</h1>
-   <p class="sub">Tu número de solicitud es</p><div class="folio">${folio}</div>
+  vista.innerHTML = `<div class="ok"><div class="big"></div><h1>¡Recibimos tu propiedad!</h1>
+   <p class="sub" style="margin:0">Número de solicitud</p><div class="folio">${folio}</div>
    <p>Te contactaremos dentro de 1 día hábil al ${esc(p.telefono)}. ${p.documentos.enviar_por_correo.length ? "Los contratos que faltan te llegarán a <b>" + esc(p.correo) + "</b> para firmarlos en línea." : ""}</p></div>
    <ul class="resumen" style="margin-top:16px">
     <li><span>Servicio</span><b>${esc(serv)}</b></li>
@@ -331,7 +331,7 @@ function listo(p) {
     ${p.documentos.exclusividad ? `<li><span>Exclusividad</span><b>${{ con: "Con exclusividad", sin: "Sin exclusividad", conversar: "Por conversar" }[p.documentos.exclusividad]}</b></li>` : ""}
     <li><span>Documentos firmados</span><b>${p.documentos.aceptados.length}</b></li>
    </ul>
-   ${M.wa ? `<a class="wa" href="https://wa.me/${M.wa}?text=${encodeURIComponent(txt)}" target="_blank" rel="noopener">💬 Avisar por WhatsApp</a>` : ""}
+   ${M.wa ? `<a class="wa" href="https://wa.me/${M.wa}?text=${encodeURIComponent(txt)}" target="_blank" rel="noopener">Avisar por WhatsApp</a>` : ""}
    <button class="btn sec" style="width:100%;margin-top:12px" onclick="location.reload()">Cargar otra propiedad</button>`;
 }
 
