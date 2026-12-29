@@ -2,8 +2,8 @@
 // Las solicitudes van a una base de datos privada (Supabase). Este archivo no contiene secretos:
 // la llave pública solo permite ENVIAR una solicitud y subir fotos, nunca leerlas.
 const CFG = {
-  url: "https://dhoctusflbmbavliwytn.supabase.co",
-  key: "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImRob2N0dXNmbGJtYmF2bGl3eXRuIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTM0ODI0MjEsImV4cCI6MjEwOTA1ODQyMX0.X7BC3JESvxoHQI8E66oGYGk37yeG2G32ypMYZf21Z1g",
+  url: "https://mxbfzhnbyjhmlmkiusql.supabase.co",
+  key: "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Im14YmZ6aG5ieWpobWxta2l1c3FsIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTg1NjI1NzAsImV4cCI6MjExNDEzODU3MH0._oAgfPhKXIlKuBc6B2ss99gWcMdUkwqYdtBH8I3xS4o",
   bucket: "receptor-fotos",
 };
 
