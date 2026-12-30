@@ -18,6 +18,12 @@ const MARCAS = {
       hoja: { t: "Hoja de Operación (orden de corretaje)", f: "docs/hoja-operacion-vendedor.pdf", v: "dic-2026", sha: "ba1a142a473e0656c6d6c8cd7e8dce6b7d5cb0352bba4536a3bfea7d24e15b32" },
       tyc: { t: "Términos y Condiciones", f: "docs/terminos-vendedor.pdf", v: "dic-2026", sha: "7ee65be21f2657793fedb26c929f9cdb9e526a9f4e5ad9483ef4d070ac8714c4" },
     },
+    // Para arriendo y tasación (y venta junto a otros servicios) se usan los documentos generales
+    docsGeneral: {
+      datos: { t: "Anexo de Protección de Datos Personales", f: "docs/anexo-datos-general.pdf", v: "nov-2026", sha: "6e69f85005051982d98307e45217e3942f26377211d1fc62de2aca8b3b48c111" },
+      hoja: { t: "Hoja de Operación (orden de servicio)", f: "docs/hoja-operacion-general.pdf", v: "nov-2026", sha: "840f11659fc0af5042d43cc96ad9c1d3618afc886641a4bced45ac75023fcd42" },
+      tyc: { t: "Términos y Condiciones", f: "docs/terminos-general.pdf", v: "nov-2026", sha: "abf0d4f4fdea114a0d17fd042c379b7db6a20a45e55987ae562972100e5260b3" },
+    },
   }
 };
 
@@ -29,6 +35,15 @@ const SERVICIOS = [
 ];
 const TIPOS = ["Casa", "Departamento", "Terreno / sitio", "Parcela", "Local comercial", "Oficina", "Bodega / galpón", "Otro"];
 const CARAC = ["Piscina", "Quincho", "Jardín", "Patio", "Terraza", "Logia", "Calefacción", "Aire acondicionado", "Cocina amoblada", "Amoblado", "Ascensor", "Conserjería", "Condominio", "Alarma", "Paneles solares", "Admite mascotas"];
+// Qué documentos firma el cliente según los servicios elegidos
+function docsActuales() {
+  const soloVenta = S.servicios.length === 1 && S.servicios[0] === "venta";
+  const d = soloVenta || !M.docsGeneral ? M.docs : M.docsGeneral;
+  const cubre = !d.hoja ? [] : soloVenta ? ["venta"] : S.servicios.filter(x => ["venta", "arriendo", "tasacion"].includes(x));
+  return { ...d, cubre, pendientes: S.servicios.filter(x => !cubre.includes(x)) };
+}
+const nombreServ = id => SERVICIOS.find(x => x.id === id).t.toLowerCase();
+const lista = a => a.join(", ").replace(/, ([^,]*)$/, " y $1");
 const PASOS = ["Servicio", "Tus datos", "Propiedad", "Fotos", "Firma"];
 const MAX_FOTOS = 30;
 
@@ -138,10 +153,8 @@ function docLink(d) {
 }
 
 function pFirma() {
-  const v = S.servicios.includes("venta");
-  const excl = v || S.servicios.includes("arriendo");
-  const otros = S.servicios.filter(s => s !== "venta").map(s => SERVICIOS.find(x => x.id === s).t.toLowerCase());
-  const d = M.docs;
+  const excl = S.servicios.includes("venta") || S.servicios.includes("arriendo");
+  const d = docsActuales();
   const textoEntry = !d.datos.f ? `<div class="legal" tabindex="0"><p><b>Autorización de tratamiento de datos personales.</b> Autorizo a ${esc(M.responsable)} a tratar los datos que entrego en este formulario (identificación, contacto, datos y fotos de la propiedad) con el fin de evaluar, publicar y gestionar el servicio que solicito, y para contactarme por teléfono, WhatsApp o correo sobre esa gestión, según la Ley N° 19.628, modificada por la Ley N° 21.719.</p><p>No se publicarán mi nombre, RUT ni datos de contacto sin mi autorización. Los datos no se venden ni ceden a terceros con otros fines. Se comparten solo con quienes intervienen en la operación (interesados, bancos, notarías, tasadores, portales con datos de la propiedad) y con proveedores tecnológicos que actúan por encargo.</p><p>Puedo ejercer mis derechos de acceso, rectificación, supresión, oposición, portabilidad y bloqueo, y revocar esta autorización en cualquier momento, escribiendo a ${esc(M.nombre)}.</p></div>` : "";
   return `<h1>Documentos y firma</h1>
   <p class="sub">Revisa los documentos y firma con el dedo o el mouse. Tu firma electrónica queda registrada con fecha y hora.</p>
@@ -155,11 +168,11 @@ function pFirma() {
    <label class="opt"><input type="radio" name="excl" value="sin" ${S.exclusividad === "sin" ? "checked" : ""}><b>Sin exclusividad</b><span>Puedes ofrecerla también con otros corredores.</span></label>
   </div>
   <label class="check"><input type="radio" name="excl" value="conversar" ${S.exclusividad === "conversar" ? "checked" : ""}><span>Prefiero conversarlo antes de decidir.</span></label>` : ""}
-  ${v && d.hoja ? `<h2>Contrato de venta</h2>
+  ${d.cubre.length ? `<h2>Contrato de ${esc(lista(d.cubre.map(nombreServ)))}</h2>
   ${docLink(d.hoja)}${docLink(d.tyc)}
-  <label class="check"><input type="radio" name="firmarAhora" value="si" ${S.firmarAhora === "si" ? "checked" : ""}><span><b>Firmar ahora en línea</b> la Hoja de Operación y los Términos y Condiciones. Precio, comisión y plazo se completan con tu corredor y te llegan por correo.</span></label>
+  <label class="check"><input type="radio" name="firmarAhora" value="si" ${S.firmarAhora === "si" ? "checked" : ""}><span><b>Firmar ahora en línea</b> la Hoja de Operación y los Términos y Condiciones. Los montos y el plazo se completan con tu corredor y te llegan por correo.</span></label>
   <label class="check"><input type="radio" name="firmarAhora" value="no" ${S.firmarAhora === "no" ? "checked" : ""}><span>Prefiero que me envíen los contratos por correo para revisarlos antes de firmar.</span></label>` : ""}
-  ${otros.length || (v && !d.hoja) ? `<div class="box">Te enviaremos por correo el contrato de ${esc([...(v && !d.hoja ? ["venta"] : []), ...otros].join(", ").replace(/, ([^,]*)$/, " y $1"))} para que lo firmes en línea.</div>` : ""}
+  ${d.pendientes.length ? `<div class="box">Te enviaremos por correo el contrato de ${esc(lista(d.pendientes.map(nombreServ)))} para que lo firmes en línea.</div>` : ""}
   <h2>Tu firma</h2>
   <div class="firma"><canvas id="firma" aria-label="Recuadro para firmar"></canvas><div class="lin"></div><div class="ph" id="firmaPh">Firma aquí</div></div>
   <button type="button" class="link" id="borrarFirma">Borrar firma</button>
@@ -283,9 +296,9 @@ async function enviar() {
       rutas.push(ruta);
     }
     btnSig.textContent = "Enviando…";
-    const v = S.servicios.includes("venta"), d = M.docs;
+    const v = S.servicios.includes("venta"), d = docsActuales();
     const aceptados = [{ doc: "datos", titulo: d.datos.t, version: d.datos.v, sha256: d.datos.sha || null }];
-    if (v && d.hoja && S.firmarAhora === "si") ["hoja", "tyc"].forEach(k => aceptados.push({ doc: k, titulo: d[k].t, version: d[k].v, sha256: d[k].sha }));
+    if (d.cubre.length && S.firmarAhora === "si") ["hoja", "tyc"].forEach(k => aceptados.push({ doc: k, titulo: d[k].t, version: d[k].v, sha256: d[k].sha }));
     const ahora = new Date().toISOString();
     const payload = {
       id: S.id, marca: marcaId, servicios: S.servicios,
@@ -299,8 +312,9 @@ async function enviar() {
       fotos: rutas,
       documentos: {
         aceptados, exclusividad: S.exclusividad || null,
-        firmar_venta_ahora: v && d.hoja ? S.firmarAhora === "si" : null,
-        enviar_por_correo: S.servicios.filter(s => !(s === "venta" && d.hoja && S.firmarAhora === "si")),
+        firmar_ahora: d.cubre.length ? S.firmarAhora === "si" : null,
+        firma_cubre: S.firmarAhora === "si" ? d.cubre : [],
+        enviar_por_correo: S.firmarAhora === "si" ? d.pendientes : S.servicios,
       },
       firma: { nombre: S.nombre.trim(), rut: fmtRut(S.rut), fecha: ahora, imagen: firma, zona: Intl.DateTimeFormat().resolvedOptions().timeZone || "" },
       acepta_datos: true, acepta_ofertas: !!S.acOfertas, user_agent: navigator.userAgent,
