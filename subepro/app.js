@@ -30,7 +30,6 @@ const MARCAS = {
 const SERVICIOS = [
   { id: "venta", ic: "🏷️", t: "Venta", d: "Quiero vender mi propiedad" },
   { id: "arriendo", ic: "🔑", t: "Arriendo", d: "Busco arrendatario" },
-  { id: "administracion", ic: "🧰", t: "Administración", d: "Que la administren por mí" },
   { id: "tasacion", ic: "📐", t: "Tasación", d: "Saber cuánto vale" },
 ];
 const TIPOS = ["Casa", "Departamento", "Terreno / sitio", "Parcela", "Local comercial", "Oficina", "Bodega / galpón", "Otro"];
@@ -61,6 +60,7 @@ const BORRADOR = "receptor-borrador-" + marcaId;
 // Estado del formulario (se guarda como borrador en el teléfono, sin fotos ni firma)
 let S = { id: uuid(), paso: 0, servicios: [], calidad: "Único propietario", tipo: "", carac: [], exclusividad: "", firmarAhora: "si" };
 try { const b = JSON.parse(localStorage.getItem(BORRADOR) || "null"); if (b && b.id) S = { ...S, ...b }; } catch { }
+S.servicios = (S.servicios || []).filter(x => x !== "administracion");
 let fotos = []; // {file, url}
 let firmaVacia = true;
 
@@ -110,7 +110,7 @@ function pDatos() {
 }
 
 function pPropiedad() {
-  const v = S.servicios.includes("venta"), a = S.servicios.includes("arriendo") || S.servicios.includes("administracion");
+  const v = S.servicios.includes("venta"), a = S.servicios.includes("arriendo");
   return `<h1>La propiedad</h1><p class="sub">Mientras más detalle, mejor la publicamos.</p>
   <label for="tipo">Tipo de propiedad</label>
   <select id="tipo"><option value="">Elige…</option>${TIPOS.map(t => `<option ${S.tipo === t ? "selected" : ""}>${t}</option>`).join("")}</select>
