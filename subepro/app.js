@@ -16,13 +16,13 @@ const MARCAS = {
     docs: {
       datos: { t: "Anexo de Protección de Datos Personales", f: "docs/anexo-datos-vendedor.pdf", v: "dic-2026", sha: "7a2e6aaf6de102c66bcdbe9f3ee3e6bc52196dc2264c172855a66deef6fca58a" },
       hoja: { t: "Hoja de Operación (orden de corretaje)", f: "docs/hoja-operacion-vendedor.pdf", v: "dic-2026", sha: "ba1a142a473e0656c6d6c8cd7e8dce6b7d5cb0352bba4536a3bfea7d24e15b32" },
-      tyc: { t: "Términos y Condiciones", f: "docs/terminos-vendedor.pdf", v: "dic-2026", sha: "7ee65be21f2657793fedb26c929f9cdb9e526a9f4e5ad9483ef4d070ac8714c4" },
+      tyc: { t: "Términos y Condiciones", f: "docs/terminos-vendedor.pdf", v: "ene-2027", sha: "ad7d95194217be1be679e3b5b3dc8757c5c43eb32c98da6a69c980fb275604e8" },
     },
     // Para arriendo y tasación (y venta junto a otros servicios) se usan los documentos generales
     docsGeneral: {
       datos: { t: "Anexo de Protección de Datos Personales", f: "docs/anexo-datos-general.pdf", v: "nov-2026", sha: "6e69f85005051982d98307e45217e3942f26377211d1fc62de2aca8b3b48c111" },
       hoja: { t: "Hoja de Operación (orden de servicio)", f: "docs/hoja-operacion-general.pdf", v: "nov-2026", sha: "840f11659fc0af5042d43cc96ad9c1d3618afc886641a4bced45ac75023fcd42" },
-      tyc: { t: "Términos y Condiciones", f: "docs/terminos-general.pdf", v: "nov-2026", sha: "abf0d4f4fdea114a0d17fd042c379b7db6a20a45e55987ae562972100e5260b3" },
+      tyc: { t: "Términos y Condiciones", f: "docs/terminos-general.pdf", v: "ene-2027", sha: "243084cb3686eef7221eed44caad3e8a7cc73b3d18c12fad52c8702f958b4f8d" },
     },
   }
 };
