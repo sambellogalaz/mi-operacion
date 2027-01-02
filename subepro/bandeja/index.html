@@ -123,7 +123,7 @@ async function detalle(id){
  <button class="btn pri" id="gu" style="margin-top:10px;width:100%">Guardar</button><p class="err" id="ge"></p>
  <h2>Servicio</h2><p>${s.servicios.map(x=>SERV[x]).join(", ")}${d.exclusividad?" · <b>"+EXCL[d.exclusividad]+"</b>":""}</p>
  <h2>Cliente</h2><div class="kv">${kv("Nombre",s.nombre)}${kv("RUT",s.rut)}${kv("Teléfono",s.telefono)}${kv("Correo",s.correo)}${kv("Domicilio",s.domicilio)}${kv("Calidad",p.calidad)}</div>
- <h2>Propiedad</h2><div class="kv">${kv("Rol",p.rol)}${kv("Dormitorios",p.dormitorios)}${kv("Baños",p.banos)}${kv("Estacionamientos",p.estacionamientos)}${kv("m² construidos",p.m2_construidos)}${kv("m² terreno",p.m2_terreno)}${kv("Año",p.anio)}${kv("Precio venta",p.precio_venta)}${kv("Arriendo",p.arriendo)}${kv("Gastos comunes",p.gastos_comunes)}${kv("Deudas",p.deudas)}${kv("Visitas",p.visitas)}${kv("Características",(p.caracteristicas||[]).join(", "))}</div>
+ <h2>Propiedad</h2><div class="kv">${kv("Región",p.region)}${kv("Rol",p.rol)}${kv("Dormitorios",p.dormitorios)}${kv("Baños",p.banos)}${kv("Estacionamientos",p.estacionamientos)}${kv("m² construidos",p.m2_construidos)}${kv("m² terreno",p.m2_terreno)}${kv("Año",p.anio)}${kv("Precio venta",p.precio_venta)}${kv("Arriendo",p.arriendo)}${kv("Gastos comunes",p.gastos_comunes)}${kv("Deudas",p.deudas)}${kv("Visitas",p.visitas)}${kv("Características",(p.caracteristicas||[]).join(", "))}</div>
  ${p.descripcion?`<p style="white-space:pre-wrap">${esc(p.descripcion)}</p>`:""}
  <h2>Fotos (${fotos.length})</h2>${fotos.length?`<div class="gal">${fotos.map(u=>`<a href="${esc(u)}" target="_blank" rel="noopener"><img src="${esc(u)}" alt="" loading="lazy"></a>`).join("")}</div>`:`<p class="hint">Sin fotos.</p>`}
  <h2>Documentos y firma</h2>

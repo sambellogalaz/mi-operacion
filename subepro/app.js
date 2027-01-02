@@ -32,6 +32,7 @@ const SERVICIOS = [
   { id: "arriendo", ic: "🔑", t: "Arriendo", d: "Busco arrendatario" },
   { id: "tasacion", ic: "📐", t: "Tasación", d: "Saber cuánto vale" },
 ];
+const REGIONES = ["Arica y Parinacota", "Tarapacá", "Antofagasta", "Atacama", "Coquimbo", "Valparaíso", "Metropolitana de Santiago", "Libertador General Bernardo O'Higgins", "Maule", "Ñuble", "Biobío", "La Araucanía", "Los Ríos", "Los Lagos", "Aysén", "Magallanes y Antártica Chilena"];
 const TIPOS = ["Casa", "Departamento", "Terreno / sitio", "Parcela", "Local comercial", "Oficina", "Bodega / galpón", "Otro"];
 const CARAC = ["Piscina", "Quincho", "Jardín", "Patio", "Terraza", "Logia", "Calefacción", "Aire acondicionado", "Cocina amoblada", "Amoblado", "Ascensor", "Conserjería", "Condominio", "Alarma", "Paneles solares", "Admite mascotas"];
 // Qué documentos firma el cliente según los servicios elegidos
@@ -115,6 +116,8 @@ function pPropiedad() {
   <label for="tipo">Tipo de propiedad</label>
   <select id="tipo"><option value="">Elige…</option>${TIPOS.map(t => `<option ${S.tipo === t ? "selected" : ""}>${t}</option>`).join("")}</select>
   ${campo("direccion", "Dirección", 'autocomplete="street-address" placeholder="Calle, número, depto" required maxlength="200"')}
+  <label for="region">Región</label>
+  <select id="region"><option value="">Elige…</option>${REGIONES.map(r => `<option ${S.region === r ? "selected" : ""}>${r}</option>`).join("")}</select>
   <div class="row">
    <div>${campo("comuna", "Comuna", 'required maxlength="80"')}</div>
    <div>${campo("rol", "Rol <small>(opcional)</small>", 'maxlength="40" placeholder="123-45"')}</div>
@@ -249,6 +252,7 @@ function validar() {
   if (S.paso === 2) {
     if (!S.tipo) return fallo("Elige el tipo de propiedad.", "tipo");
     if ((S.direccion || "").trim().length < 4) return fallo("Escribe la dirección de la propiedad.", "direccion");
+    if (!S.region) return fallo("Elige la región.", "region");
     if ((S.comuna || "").trim().length < 2) return fallo("Escribe la comuna.", "comuna");
   }
   if (S.paso === 4) {
@@ -304,7 +308,7 @@ async function enviar() {
       id: S.id, marca: marcaId, servicios: S.servicios,
       nombre: S.nombre.trim(), rut: fmtRut(S.rut), correo: S.correo.trim(), telefono: S.telefono.trim(), domicilio: S.domicilio || "",
       propiedad: {
-        tipo: S.tipo, direccion: S.direccion, comuna: S.comuna, rol: S.rol || "", dormitorios: S.dormitorios || "", banos: S.banos || "",
+        tipo: S.tipo, direccion: S.direccion, region: S.region || "", comuna: S.comuna, rol: S.rol || "", dormitorios: S.dormitorios || "", banos: S.banos || "",
         estacionamientos: S.estacionamientos || "", m2_construidos: S.m2c || "", m2_terreno: S.m2t || "", anio: S.anio || "",
         caracteristicas: S.carac, precio_venta: v ? (S.precio || "") : "", arriendo: S.arriendo || "", gastos_comunes: S.gastos || "",
         deudas: S.deudas || "", descripcion: S.descripcion || "", visitas: S.visitas || "", calidad: S.calidad,
